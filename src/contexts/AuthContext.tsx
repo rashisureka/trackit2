@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, ReactNode } from "react";
-import { User, UserRole, mockUsers } from "@/lib/mockData";
+import { User, UserRole } from "@/lib/mockData";
 
 interface AuthContextType {
   user: User | null;
@@ -11,28 +11,16 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => {
-    const stored = localStorage.getItem("trackitUser");
-    return stored ? JSON.parse(stored) : null;
-  });
+  const [user, setUser] = useState<User | null>(null);
 
   const login = async (email: string, password: string, role: UserRole) => {
-    // Mock authentication
-    const foundUser = mockUsers.find(
-      (u) => u.email === email && u.role === role
-    );
-    
-    if (foundUser) {
-      setUser(foundUser);
-      localStorage.setItem("trackitUser", JSON.stringify(foundUser));
-    } else {
-      throw new Error("Invalid credentials");
-    }
+    // TODO: Implement real authentication
+    console.warn("Authentication not implemented. User is:", { email, role });
+    throw new Error("Authentication not implemented");
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem("trackitUser");
   };
 
   return (

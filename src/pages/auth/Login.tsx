@@ -5,10 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { toast } from "sonner";
 import { UserRole } from "@/lib/mockData";
-import { FolderKanban } from "lucide-react";
+import { FolderKanban, AlertCircle } from "lucide-react";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -27,7 +28,7 @@ export default function Login() {
       toast.success("Login successful!");
       navigate(`/${role}/dashboard`);
     } catch (error) {
-      toast.error("Invalid credentials. Try demo credentials from mockData.ts");
+      toast.error("Authentication not implemented yet");
     } finally {
       setLoading(false);
     }
@@ -44,6 +45,13 @@ export default function Login() {
           <CardDescription>Sign in to your account</CardDescription>
         </CardHeader>
         <CardContent>
+          <Alert className="mb-6 border-amber-200 bg-amber-50">
+            <AlertCircle className="h-4 w-4 text-amber-600" />
+            <AlertDescription className="text-sm text-amber-800">
+              Authentication is not yet implemented. Please configure your authentication provider.
+            </AlertDescription>
+          </Alert>
+
           <Tabs value={role} onValueChange={(v) => setRole(v as UserRole)} className="mb-6">
             <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="student">Student</TabsTrigger>
@@ -90,14 +98,6 @@ export default function Login() {
               {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
-
-          <div className="mt-6 rounded-lg bg-muted p-4 text-xs">
-            <p className="mb-2 font-semibold text-foreground">Demo Credentials:</p>
-            <p className="text-muted-foreground">Student: rahul.sharma@college.ac.in</p>
-            <p className="text-muted-foreground">Mentor: anjali.mehta@college.ac.in</p>
-            <p className="text-muted-foreground">Admin: admin@college.ac.in</p>
-            <p className="mt-2 text-muted-foreground">Password: any</p>
-          </div>
         </CardContent>
       </Card>
     </div>

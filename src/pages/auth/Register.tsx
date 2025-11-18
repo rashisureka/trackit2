@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { toast } from "sonner";
 import { UserRole } from "@/lib/mockData";
-import { FolderKanban } from "lucide-react";
+import { FolderKanban, AlertCircle } from "lucide-react";
 
 export default function Register() {
   const [name, setName] = useState("");
@@ -15,23 +16,14 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<UserRole>("student");
   const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    // Simulate registration
-    setTimeout(() => {
-      toast.success("Registration successful! Please login.");
-      navigate("/login");
-    }, 1000);
-  };
-
-  const extractSemester = (email: string) => {
-    // Mock logic: extract from email pattern
-    const match = email.match(/\d{2}/);
-    return match ? parseInt(match[0]) % 8 || 1 : 1;
+    // TODO: Implement real registration
+    toast.error("Registration is not yet implemented");
+    setLoading(false);
   };
 
   return (
@@ -45,6 +37,13 @@ export default function Register() {
           <CardDescription>Register as a student or mentor</CardDescription>
         </CardHeader>
         <CardContent>
+          <Alert className="mb-6 border-amber-200 bg-amber-50">
+            <AlertCircle className="h-4 w-4 text-amber-600" />
+            <AlertDescription className="text-sm text-amber-800">
+              Registration is not yet implemented. Please configure your authentication provider.
+            </AlertDescription>
+          </Alert>
+
           <Tabs value={role} onValueChange={(v) => setRole(v as UserRole)} className="mb-6">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="student">Student</TabsTrigger>
@@ -75,9 +74,6 @@ export default function Register() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
-              <p className="text-xs text-muted-foreground">
-                {role === "student" && email && `Auto-detected Semester: ${extractSemester(email)}`}
-              </p>
             </div>
 
             <div className="space-y-2">
@@ -109,3 +105,4 @@ export default function Register() {
     </div>
   );
 }
+
